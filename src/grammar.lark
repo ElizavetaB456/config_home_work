@@ -1,0 +1,17 @@
+start: definition* value
+definition: "(" "def" NAME value ")"
+?value: NUMBER -> number
+      | STRING -> string
+      | array
+      | dictionary
+      | "$" NAME "$" -> reference
+array: "[" value* "]"
+dictionary: "{" [pair ("," pair)* ","?] "}"
+pair: NAME "=" value
+NAME: /[A-Z]+/
+NUMBER: /\d*\.\d+/
+STRING: /q\([^)]*\)/
+COMMENT: /;[^\r\n]*/
+%import common.WS
+%ignore WS
+%ignore COMMENT
